@@ -1,0 +1,141 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #eef2f7;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 16px;
+}
+
+.registration-card {
+  width: 100%;
+  max-width: 480px;
+  background: white;
+  padding: 35px;
+  border-radius: 16px;
+  box-shadow: 0 15px 45px rgba(20, 35, 60, 0.1);
+}
+
+.header {
+  margin-bottom: 25px;
+}
+
+.badge {
+  color: #315bd6;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.header h1 {
+  font-size: 28px;
+  color: #17243a;
+  margin: 12px 0 8px;
+}
+
+.header p {
+  color: #7a8494;
+  font-size: 14px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #344054;
+  margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dce2eb;
+  border-radius: 7px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #315bd6;
+  box-shadow: 0 0 0 3px rgba(49, 91, 214, 0.1);
+}
+
+.error {
+  display: block;
+  color: #e04444;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.terms {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 15px 0 5px;
+}
+
+.terms input {
+  accent-color: #315bd6;
+}
+
+.terms label {
+  color: #555f70;
+  font-size: 12px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 18px;
+  background: #315bd6;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #2447b2;
+  transform: translateY(-1px);
+}
+
+.success {
+  margin-top: 16px;
+  padding: 12px;
+  background: #e7f8ed;
+  color: #168044;
+  border-radius: 7px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+@media (max-width: 500px) {
+  .registration-card {
+    padding: 24px 18px;
+  }
+
+  .header h1 {
+    font-size: 24px;
+  }
+}
