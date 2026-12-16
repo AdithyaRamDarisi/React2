@@ -1,8 +1,8 @@
 import { useReducer, useState } from "react";
 
 import {
-  initialTaskState,
   taskReducer,
+  initialTaskState
 } from "../reducers/taskReducer";
 
 function TaskManager() {
@@ -13,32 +13,30 @@ function TaskManager() {
 
   const [taskInput, setTaskInput] = useState("");
 
-  const handleAddTask = (e) => {
+  const addTask = (e) => {
     e.preventDefault();
 
     if (!taskInput.trim()) return;
 
     dispatch({
       type: "ADD_TASK",
-      payload: taskInput.trim(),
+      payload: taskInput.trim()
     });
 
     setTaskInput("");
   };
 
-  const completedCount = state.tasks.filter(
+  const completedTasks = state.tasks.filter(
     (task) => task.completed
   ).length;
 
   return (
     <section className="panel">
-      <div className="panel-heading">
+      <div className="section-heading">
         <div>
-          <p className="eyebrow">USE REDUCER</p>
+          <span className="eyebrow">USE REDUCER</span>
           <h2>Task Manager</h2>
-          <p className="muted">
-            Organize and track your daily activities.
-          </p>
+          <p>Manage your daily activities.</p>
         </div>
 
         <span className="count-badge">
@@ -46,22 +44,11 @@ function TaskManager() {
         </span>
       </div>
 
-      <form className="task-form" onSubmit={handleAddTask}>
-        <input
-          type="text"
-          placeholder="Enter a new task..."
-          value={taskInput}
-          onChange={(e) => setTaskInput(e.target.value)}
-        />
-
-        <button type="submit">+ Add Task</button>
-      </form>
-
-      <div className="progress-info">
-        <span>Task Completion</span>
-        <span>
-          {completedCount}/{state.tasks.length}
-        </span>
+      <div className="task-progress">
+        <span>Completed Tasks</span>
+        <strong>
+          {completedTasks}/{state.tasks.length}
+        </strong>
       </div>
 
       <div className="progress-track">
@@ -70,29 +57,40 @@ function TaskManager() {
           style={{
             width: `${
               state.tasks.length
-                ? (completedCount / state.tasks.length) * 100
+                ? (completedTasks / state.tasks.length) * 100
                 : 0
-            }%`,
+            }%`
           }}
         ></div>
       </div>
 
+      <form className="task-form" onSubmit={addTask}>
+        <input
+          type="text"
+          placeholder="Enter a new task..."
+          value={taskInput}
+          onChange={(e) => setTaskInput(e.target.value)}
+        />
+
+        <button className="primary-btn" type="submit">
+          + Add Task
+        </button>
+      </form>
+
       <div className="task-list">
         {state.tasks.length === 0 ? (
-          <p className="empty-message">
-            No tasks available. Add your first task!
-          </p>
+          <p className="empty-state">No tasks available.</p>
         ) : (
           state.tasks.map((task) => (
             <div className="task-item" key={task.id}>
-              <label className="task-content">
+              <label className="task-label">
                 <input
                   type="checkbox"
                   checked={task.completed}
                   onChange={() =>
                     dispatch({
                       type: "TOGGLE_TASK",
-                      payload: task.id,
+                      payload: task.id
                     })
                   }
                 />
@@ -111,7 +109,7 @@ function TaskManager() {
                 onClick={() =>
                   dispatch({
                     type: "DELETE_TASK",
-                    payload: task.id,
+                    payload: task.id
                   })
                 }
               >

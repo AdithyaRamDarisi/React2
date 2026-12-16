@@ -1,36 +1,49 @@
+import { useSelector } from "react-redux";
 import { useAuth } from "../context/AuthContext";
 
 function Navbar() {
-  const { user, logout } = useAuth();
+  const { user, login, logout } = useAuth();
+
+  const cartItems = useSelector(
+    (state) => state.cart.items
+  );
+
+  const totalItems = cartItems.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
 
   return (
     <nav className="navbar">
       <div className="brand">
-        <span className="brand-icon">S</span>
+        <div className="brand-icon">A</div>
+
         <div>
           <h2>StateFlow</h2>
-          <small>Management Studio</small>
+          <span>Management Studio</span>
         </div>
       </div>
 
-      <div className="nav-right">
-        <span className="status">
-          <span className="status-dot"></span>
-          System Online
-        </span>
+      <div className="nav-actions">
+        <div className="nav-cart">
+          🛒 Cart
+          <span>{totalItems}</span>
+        </div>
 
-        {user && (
-          <div className="user-info">
-            <div className="avatar">
-              {user.name.charAt(0).toUpperCase()}
-            </div>
-
-            <span>{user.name}</span>
+        {user ? (
+          <>
+            <span className="user-name">
+              {user.name}
+            </span>
 
             <button className="logout-btn" onClick={logout}>
               Logout
             </button>
-          </div>
+          </>
+        ) : (
+          <button className="login-btn" onClick={login}>
+            Login
+          </button>
         )}
       </div>
     </nav>
