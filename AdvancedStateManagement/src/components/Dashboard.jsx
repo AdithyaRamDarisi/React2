@@ -1,85 +1,55 @@
-import { useReducer } from "react";
 import { useSelector } from "react-redux";
-import {
-  initialTaskState,
-  taskReducer,
-} from "../reducers/taskReducer";
+import { useAuth } from "../context/AuthContext";
 
 function Dashboard() {
-  const [taskState] = useReducer(
-    taskReducer,
-    initialTaskState
-  );
+  const { user } = useAuth();
 
   const cartItems = useSelector(
     (state) => state.cart.items
   );
 
-  const totalTasks = taskState.tasks.length;
-
-  const completedTasks = taskState.tasks.filter(
-    (task) => task.completed
-  ).length;
-
-  const totalCartItems = cartItems.reduce(
+  const totalItems = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
   );
 
-  const stats = [
-    {
-      title: "Total Tasks",
-      value: totalTasks,
-      icon: "▤",
-      color: "purple",
-      description: "Tasks in your workspace",
-    },
-    {
-      title: "Completed Tasks",
-      value: completedTasks,
-      icon: "✓",
-      color: "green",
-      description: "Successfully completed",
-    },
-    {
-      title: "Cart Items",
-      value: totalCartItems,
-      icon: "🛒",
-      color: "orange",
-      description: "Products in your cart",
-    },
-  ];
-
   return (
-    <section className="dashboard-section">
-      <div className="section-heading">
+    <section className="dashboard">
+      <div className="welcome-section">
         <div>
-          <p className="eyebrow">OVERVIEW</p>
-          <h2>Dashboard Analytics</h2>
-          <p className="muted">
-            Monitor your application state in real time.
+          <span className="eyebrow">OVERVIEW</span>
+
+          <h1>
+            Welcome back, {user ? user.name : "Guest"}!
+          </h1>
+
+          <p>
+            Manage your tasks, explore products and
+            organize your application state.
           </p>
         </div>
 
-        <span className="live-badge">● Live Overview</span>
+        <div className="welcome-icon">✦</div>
       </div>
 
       <div className="stats-grid">
-        {stats.map((stat) => (
-          <div className="stat-card" key={stat.title}>
-            <div className="stat-top">
-              <span className={`stat-icon ${stat.color}`}>
-                {stat.icon}
-              </span>
+        <div className="stat-card">
+          <span>Authentication</span>
+          <h2>{user ? "Active" : "Guest"}</h2>
+          <p>Managed using Context API</p>
+        </div>
 
-              <span className="stat-label">ACTIVE</span>
-            </div>
+        <div className="stat-card">
+          <span>Shopping Cart</span>
+          <h2>{totalItems}</h2>
+          <p>Managed using Redux Toolkit</p>
+        </div>
 
-            <h3>{stat.value}</h3>
-            <h4>{stat.title}</h4>
-            <p>{stat.description}</p>
-          </div>
-        ))}
+        <div className="stat-card">
+          <span>State Architecture</span>
+          <h2>3 Modules</h2>
+          <p>Context + Reducer + Redux</p>
+        </div>
       </div>
     </section>
   );

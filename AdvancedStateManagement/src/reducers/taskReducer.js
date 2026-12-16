@@ -2,20 +2,20 @@ export const initialTaskState = {
   tasks: [
     {
       id: 1,
-      title: "Complete React Revision",
-      completed: true,
+      title: "Learn React Context API",
+      completed: true
     },
     {
       id: 2,
-      title: "Learn Redux Toolkit",
-      completed: false,
+      title: "Practice useReducer",
+      completed: false
     },
     {
       id: 3,
-      title: "Build Advanced Dashboard",
-      completed: false,
-    },
-  ],
+      title: "Learn Redux Toolkit",
+      completed: false
+    }
+  ]
 };
 
 export function taskReducer(state, action) {
@@ -28,17 +28,9 @@ export function taskReducer(state, action) {
           {
             id: Date.now(),
             title: action.payload,
-            completed: false,
-          },
-        ],
-      };
-
-    case "DELETE_TASK":
-      return {
-        ...state,
-        tasks: state.tasks.filter(
-          (task) => task.id !== action.payload
-        ),
+            completed: false
+          }
+        ]
       };
 
     case "TOGGLE_TASK":
@@ -48,13 +40,21 @@ export function taskReducer(state, action) {
           task.id === action.payload
             ? { ...task, completed: !task.completed }
             : task
-        ),
+        )
+      };
+
+    case "DELETE_TASK":
+      return {
+        ...state,
+        tasks: state.tasks.filter(
+          (task) => task.id !== action.payload
+        )
       };
 
     case "CLEAR_TASKS":
       return {
         ...state,
-        tasks: [],
+        tasks: []
       };
 
     default:

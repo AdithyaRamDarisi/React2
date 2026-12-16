@@ -1,49 +1,18 @@
 import { useDispatch, useSelector } from "react-redux";
 
 import {
-  addToCart,
-  removeFromCart,
+  increaseQuantity,
   decreaseQuantity,
-  clearCart,
-} from "../features/cart/cartSlice";
-
-const products = [
-  {
-    id: 1,
-    name: "MacBook Pro",
-    price: 149999,
-    category: "Electronics",
-    icon: "💻",
-  },
-  {
-    id: 2,
-    name: "Wireless Headphones",
-    price: 4999,
-    category: "Accessories",
-    icon: "🎧",
-  },
-  {
-    id: 3,
-    name: "Smart Watch",
-    price: 8999,
-    category: "Wearables",
-    icon: "⌚",
-  },
-  {
-    id: 4,
-    name: "Mechanical Keyboard",
-    price: 3499,
-    category: "Accessories",
-    icon: "⌨️",
-  },
-];
+  removeFromCart,
+  clearCart
+} from "../redux/cartSlice";
 
 function ShoppingCart() {
-  const dispatch = useDispatch();
-
   const cartItems = useSelector(
     (state) => state.cart.items
   );
+
+  const dispatch = useDispatch();
 
   const totalItems = cartItems.reduce(
     (total, item) => total + item.quantity,
@@ -51,20 +20,17 @@ function ShoppingCart() {
   );
 
   const totalPrice = cartItems.reduce(
-    (total, item) =>
-      total + item.price * item.quantity,
+    (total, item) => total + item.price * item.quantity,
     0
   );
 
   return (
     <section className="panel">
-      <div className="panel-heading">
+      <div className="section-heading">
         <div>
-          <p className="eyebrow">REDUX TOOLKIT</p>
+          <span className="eyebrow">GLOBAL STATE</span>
           <h2>Shopping Cart</h2>
-          <p className="muted">
-            Manage products using global state.
-          </p>
+          <p>Your selected products.</p>
         </div>
 
         <span className="count-badge">
@@ -72,62 +38,24 @@ function ShoppingCart() {
         </span>
       </div>
 
-      <div className="product-grid">
-        {products.map((product) => (
-          <div className="product-card" key={product.id}>
-            <div className="product-icon">
-              {product.icon}
-            </div>
-
-            <span className="product-category">
-              {product.category}
-            </span>
-
-            <h3>{product.name}</h3>
-
-            <p className="product-price">
-              ₹{product.price.toLocaleString("en-IN")}
-            </p>
-
-            <button
-              className="add-btn"
-              onClick={() => dispatch(addToCart(product))}
-            >
-              + Add to Cart
-            </button>
-          </div>
-        ))}
-      </div>
-
-      <div className="cart-summary">
-        <div className="cart-title">
-          <h3>Your Cart</h3>
-
-          {cartItems.length > 0 && (
-            <button
-              className="clear-btn"
-              onClick={() => dispatch(clearCart())}
-            >
-              Clear Cart
-            </button>
-          )}
+      {cartItems.length === 0 ? (
+        <div className="empty-state cart-empty">
+          <span>🛒</span>
+          <h3>Your cart is empty</h3>
+          <p>Add products from the catalog.</p>
         </div>
-
-        {cartItems.length === 0 ? (
-          <p className="empty-message">
-            Your shopping cart is empty.
-          </p>
-        ) : (
-          <>
+      ) : (
+        <>
+          <div className="cart-list">
             {cartItems.map((item) => (
               <div className="cart-item" key={item.id}>
-                <div>
-                  <strong>{item.name}</strong>
+                <div className="cart-product-icon">
+                  {item.icon}
+                </div>
 
-                  <p>
-                    ₹{item.price.toLocaleString("en-IN")} ×{" "}
-                    {item.quantity}
-                  </p>
+                <div className="cart-product-info">
+                  <h3>{item.name}</h3>
+                  <p>₹{item.price.toLocaleString("en-IN")}</p>
                 </div>
 
                 <div className="quantity-controls">
@@ -136,39 +64,54 @@ function ShoppingCart() {
                       dispatch(decreaseQuantity(item.id))
                     }
                   >
-                    −
+                    -
                   </button>
 
                   <span>{item.quantity}</span>
 
                   <button
-                    onClick={() => dispatch(addToCart(item))}
+                    onClick={() =>
+                      dispatch(increaseQuantity(item.id))
+                    }
                   >
                     +
                   </button>
-
-                  <button
-                    className="remove-btn"
-                    onClick={() =>
-                      dispatch(removeFromCart(item.id))
-                    }
-                  >
-                    ×
-                  </button>
                 </div>
+
+                <button
+                  className="delete-btn"
+                  onClick={() =>
+                    dispatch(removeFromCart(item.id))
+                  }
+                >
+                  Remove
+                </button>
               </div>
             ))}
+          </div>
+
+          <div className="cart-summary">
+            <div>
+              <span>Total Products</span>
+              <strong>{totalItems}</strong>
+            </div>
 
             <div className="total-price">
               <span>Total Amount</span>
-
               <strong>
                 ₹{totalPrice.toLocaleString("en-IN")}
               </strong>
             </div>
-          </>
-        )}
-      </div>
+
+            <button
+              className="clear-btn"
+              onClick={() => dispatch(clearCart())}
+            >
+              Clear Cart
+            </button>
+          </div>
+        </>
+      )}
     </section>
   );
 }
